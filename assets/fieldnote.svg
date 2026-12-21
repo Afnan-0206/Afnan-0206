@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" width="520" height="180" role="img">
+<title>FieldNote</title>
+<defs>
+ <radialGradient id="bg" cx=".78" cy=".4" r=".75"><stop stop-color="#172d51"/><stop offset="1" stop-color="#090f1e"/></radialGradient>
+ <linearGradient id="edge"><stop stop-color="#66f8d2"/><stop offset=".53" stop-color="#6cacff"/><stop offset="1" stop-color="#ba9aff"/></linearGradient>
+ <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#809ac3" opacity=".26"/></pattern>
+ <style>text{font-family:Arial,sans-serif;fill:#f6f9ff}.mono{font-family:Consolas,monospace;letter-spacing:1.4px}@media (prefers-reduced-motion:reduce){.pulse{display:none}}</style>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="url(#bg)"/>
+<rect width="100%" height="100%" rx="20" fill="url(#dots)"/><text x="26" y="40" font-size="14" font-weight="600" class="mono" style="fill:#66f8d2">04    LOCAL-FIRST AI</text><text x="24" y="101" font-size="40" font-weight="700" class="" style="fill:#fff">FieldNote</text><text x="26" y="147" font-size="18" font-weight="400" class="" style="fill:#b1c9e9">React  /  Ollama</text><path d="M355 128Q325 55 475 32Q484 160 355 128Z" stroke="#66f8d2" stroke-width="2" opacity="1" fill="#144044" stroke-linejoin="round" stroke-linecap="round"/><path d="M333 150L456 51M378 113l3-38m-3 38 48 0m-15-27 1-25m-1 25h35" stroke="#66f8d2" stroke-width="2" opacity="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

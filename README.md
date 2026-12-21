@@ -1,153 +1,88 @@
-# Afnan B.R.
+<h1 align="center"><img src="assets/header.svg" alt="Afnan B.R. — Systems Engineer and AI Product Builder in Bengaluru, India" width="100%"></h1>
 
-> **AI Product Builder & Systems Engineer** &nbsp;|&nbsp; Bengaluru, India  
-> [Portfolio](https://afnan-portfolio-eta.vercel.app/) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/afnan-391912363) &nbsp;•&nbsp; [GitHub](https://github.com/Afnan-0206) &nbsp;•&nbsp; [brafnan26@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=brafnan26@gmail.com)
+<p align="center">
+  <a href="https://afnan-portfolio-eta.vercel.app/"><b>Portfolio ↗</b></a> &nbsp; · &nbsp;
+  <a href="https://afnan-portfolio-eta.vercel.app/afnan-br-resume.pdf"><b>Résumé PDF</b></a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/afnan-391912363"><b>LinkedIn</b></a> &nbsp; · &nbsp;
+  <a href="mailto:brafnan26@gmail.com"><b>Email</b></a>
+</p>
 
-```
-┌── Engineering Philosophy ──────────────────────────────────────────────────────────────┐
-│  • High-concurrency systems, database internals & black-box isolation verification     │
-│  • Deterministic multi-agent pipelines & autonomous explainable AI workflows            │
-│  • Benchmarking & observability tooling for LLM inference (TTFT, latency percentiles)   │
-│  • Local-first, edge architectures & tactile 3D visualization (Three.js)               │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+I build tools that help engineers answer two questions. **What went wrong under load? How can we reproduce it?** My projects range from database isolation checks to measuring how long people wait for an AI response.
 
----
+## Open source
 
-## 🛠️ Flagship Systems & Core Engineering
+<!-- activity:start -->
+![12 merged PRs across 5 external repositories, 16 open PRs, 29 stars on original repositories](assets/activity.svg)
 
-### 1. [IsoCheck — Black-Box Transaction Isolation Checker](https://github.com/Afnan-0206/IsoCheck)
-*High-performance verification engine that infers dependency graphs from client histories to detect isolation anomalies.*
+**Recently merged**
 
-```
-┌────────────────────────┐      ┌────────────────────────┐      ┌────────────────────────┐
-│ Client-Observed Txns   │ ───► │ Dependency Graph       │ ───► │ Iterative Tarjan's SCC │ ───► Minimal Cycle Witness
-│ (Concurrent SQL Runs)  │      │ (wr, ww, rw Edges)     │      │ & Shortest BFS Cycle   │      (G0, G1, G-single, G2)
-└────────────────────────┘      └────────────────────────┘      └────────────────────────┘
-```
+- [entireio/entire-graph #441](https://github.com/entireio/entire-graph/pull/441) · 2026-12-21
+- [entireio/entire-graph #444](https://github.com/entireio/entire-graph/pull/444) · 2026-12-20
+- [entireio/entire-graph #443](https://github.com/entireio/entire-graph/pull/443) · 2026-12-20
+<!-- activity:end -->
 
-- **Stack:** C++20, Python 3.12, PostgreSQL 17, Cloudflare Pages
-- **Mechanics:** Analyzes concurrent client execution logs, infers per-key version orders, constructs direct read/write dependency graphs, and discovers isolation anomalies via an explicit heap-allocated DFS Tarjan's SCC and BFS cycle recovery.
-- **Performance:** Processes ~142,000 txns/sec single-threaded with sub-millisecond anomaly detection on $10^4$ operations at $< 45\text{ MB}$ memory footprint.
-- **Live Tool:** [isocheck.pages.dev](https://isocheck.pages.dev/) &nbsp;|&nbsp; **Interactive Playground:** [isocheck.pages.dev/#/playground](https://isocheck.pages.dev/#/playground)
+[All merged PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged+-user%3AAfnan-0206&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Aopen+-user%3AAfnan-0206&type=pullrequests) · [How the numbers update](scripts/refresh.py)
 
----
+### Changes worth a closer look
 
-### 2. [InferLoad — LLM Inference Load Testing & Capacity Planner](https://github.com/Afnan-0206/inferLoad)
-*Dedicated load-generation and capacity-analysis laboratory designed around the execution mechanics of LLM serving.*
+- **[Entire Graph](https://github.com/entireio/entire-graph/pull/446)** · Fixed usage reporting for sessions that cross a time boundary. The report counts calls within the requested window instead of counting the entire session. [More merged work](https://github.com/entireio/entire-graph/pulls?q=is%3Apr+author%3AAfnan-0206+is%3Amerged)
+- **[Dagu](https://github.com/dagucloud/dagu/pull/5377)** · Reproduced a race where two workflow runs could claim the same ID. Proposed a shared lock and a regression test using two independent repositories. [Queue recovery PR](https://github.com/dagucloud/dagu/pull/5375)
+- **[OpenJarvis](https://github.com/open-jarvis/OpenJarvis/pull/1321)** · Fixed a layout collision that obscured the approval bell.
 
-```
-┌────────────────────────┐      ┌────────────────────────┐      ┌────────────────────────┐
-│ Controlled Workload    │ ───► │ Streaming SSE Client   │ ───► │ High-Precision Clocks  │ ───► Capacity & SLO Report
-│ (Ramp-up, Concurrency) │      │ (OpenAI-compatible)    │      │ (TTFT, ITL, Velocity)  │      (p50, p95, p99 Latency)
-└────────────────────────┘      └────────────────────────┘      └────────────────────────┘
-```
+<details>
+<summary><b>How I tested the Dagu race</b></summary>
 
-- **Stack:** Python 3.12, FastAPI, AsyncIO, Render, REST / SSE
-- **Mechanics:** Sits external to model servers to generate synthetic concurrency while recording monotonic nanosecond timestamps (`perf_counter`). Computes Time to First Token (TTFT), Inter-Token Latency (ITL), token generation velocity, and SLO compliance curves without premature rounding.
-- **Live Console:** [inferload.onrender.com](https://inferload.onrender.com/)
+Two separate stores hold persistent and temporary runs. Each could check the other store, see the ID was free, then create a run before its peer finished.
 
----
+I started both requests together against the same directories. Both succeeded in three consecutive runs. With the proposed lock around the lookup and creation, five test rounds passed. The test requires one success and one duplicate-ID error.
 
-### 3. [BizPilot AI — Autonomous Multi-Agent Business Copilot](https://github.com/Afnan-0206/BizPilot)
-*Autonomous enterprise administrative agent turning unstructured customer inquiries into verified invoices.*
+[Read the regression test and patch](https://github.com/dagucloud/dagu/pull/5377/files)
 
-```
-Customer Message
-       │
-       ▼
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│ Parser Agent │ ──► │ Pricer & DB  │ ──► │ Drafter Agent│ ──► │ QA Reviewer  │ ──► Structured Output
-└──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘
-```
+</details>
 
-- **Stack:** React 19, Node.js, Express, Google Gemini API, Tailwind CSS, Vercel
-- **Mechanics:** 4-stage sequential agent pipeline that extracts order intents from unstructured conversations, queries pricing rules, drafts quotes/invoices, and runs an automated QA review pass before persisting to the ledger.
-- **Live Demo:** [biz-pilot.vercel.app](https://biz-pilot.vercel.app/)
+More contributions · [Prometheus client metrics](https://github.com/prometheus/client_js/pull/857) · [Create Node App onboarding](https://github.com/Create-Node-App/cna-templates/pull/331)
 
----
+## Selected projects
 
-### 4. [Setu — Autonomous AI Payment Reconciliation Engine](https://github.com/Afnan-0206/setu-reconcile)
-*The 6-second autonomous UPI & invoice reconciliation platform built for the ChatGPT CODEX Hackathon 2026.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/Afnan-0206/IsoCheck"><img src="assets/isocheck.svg" width="100%" alt="IsoCheck · C++20 and PostgreSQL"></a>
+<p>Finds isolation anomalies in concurrent SQL transactions and shows the cycle of reads and writes behind each failure.</p>
+<a href="https://isocheck.pages.dev/#/playground"><b>Try the playground ↗</b></a> · <a href="https://github.com/Afnan-0206/IsoCheck">Code</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/Afnan-0206/inferLoad"><img src="assets/inferload.svg" width="100%" alt="InferLoad · Python and FastAPI"></a>
+<p>Tests how an LLM server handles concurrent requests. Separates the wait for the first token from delays between tokens.</p>
+<a href="https://github.com/Afnan-0206/inferLoad"><b>Explore the benchmarks ↗</b></a>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<a href="https://github.com/Afnan-0206/BizPilot"><img src="assets/bizpilot.svg" width="100%" alt="BizPilot AI · Customer message to invoice"></a>
+<p>Turns a customer inquiry into an invoice by extracting order details, checking prices and drafting the document.</p>
+<a href="https://biz-pilot.vercel.app/"><b>Open demo ↗</b></a> · <a href="https://github.com/Afnan-0206/BizPilot">Code</a>
+</td>
+<td valign="top">
+<a href="https://github.com/Afnan-0206/FieldNote"><img src="assets/fieldnote.svg" width="100%" alt="FieldNote · React and Ollama"></a>
+<p>A nature journal that stores observations on your device. Turn rough notes into structured entries with a local or hosted model.</p>
+<a href="https://fieldnote-byg.pages.dev/"><b>Start a journal ↗</b></a> · <a href="https://github.com/Afnan-0206/FieldNote">Code</a>
+</td>
+</tr>
+</table>
 
-```
-┌────────────────────────┐      ┌────────────────────────┐      ┌────────────────────────┐
-│ Raw UPI & Bank Feeds   │ ───► │ 7-Node Explainability  │ ───► │ AI Chartered           │ ───► Audit-Ready Ledgers
-│ (Vague SMS / UTR data) │      │ Decision Tree Pipeline │      │ Accountant Agent       │      (6-Sec Auto Resolution)
-└────────────────────────┘      └────────────────────────┘      └────────────────────────┘
-```
+<details>
+<summary><b>Four more builds</b> · payments, multiplayer and civic tech</summary>
 
-- **Stack:** TypeScript, React, Vite, Tailwind CSS, LLM Decision Trees
-- **Mechanics:** Ingests chaotic bank feeds (PhonePe, Google Pay, Paytm, HDFC) and matches them to open invoices using a deterministic 7-node decision tree (`Amount` → `Name` → `Date` → `Narration` → `UTR` → `Duplicate` → `Resolution`) paired with an AI accountant reasoning agent.
+- [Setu](https://github.com/Afnan-0206/setu-reconcile) matches payment records to invoices and explains ambiguous matches.
+- [Recoup](https://github.com/Afnan-0206/recoup) diagnoses failed payments and suggests when to retry.
+- [Cortex](https://github.com/Afnan-0206/Cortex) pairs players for live memory and logic challenges.
+- [NammaFix AI](https://github.com/Afnan-0206/nammafix-ai) maps civic reports onto a 3D view of city wards.
 
----
+</details>
 
-### 5. [FieldNote — Local-First AI Nature Journal](https://github.com/Afnan-0206/FieldNote)
-*Distraction-free nature observation journal engineered for the Hacktoberfest 2026 DEV Challenge ("Touch Grass").*
+## Tools I work with
 
-```
-Field Notes / Photos ──► On-Device Local Storage ──► Edge / Local LLM ──► Ecological Synthesis
-(Zero Telemetry)          (100% Client-Side)        (Llama 3.2 / Qwen 2.5)   (Structured Field Log)
-```
-
-- **Stack:** React, Node.js, Cloudflare Workers AI (`@cf/meta/llama-3.2-3b-instruct`), Ollama (Qwen 2.5 7B), Cloudflare Pages
-- **Mechanics:** Local-first privacy architecture with on-device `localStorage`, zero user tracking, and edge AI synthesis that converts fragmented field notes into structured biological records.
-- **Live App:** [fieldnote-byg.pages.dev](https://fieldnote-byg.pages.dev/)
-
----
-
-### 6. [Recoup — Payment Failure Diagnostic & Recovery Agent](https://github.com/Afnan-0206/recoup)
-*Intelligent recovery agent developed for the Razorpay AI Buildathon.*
-
-- **Stack:** React 18, Vite, Node.js, SQLite, Anthropic Claude 3.5 Sonnet, Framer Motion
-- **Mechanics:** Ingests gateway webhooks, isolates root transaction failure causes (auth timeout, balance, network drop), and calculates adaptive retry schedules alongside contextual customer outreach.
-
----
-
-### 7. [Cortex — Competitive Mental Athletics Platform](https://github.com/Afnan-0206/Cortex)
-*Real-time 1v1 brain training platform replacing doomscrolling with sharp, competitive mental duels.*
-
-- **Stack:** Expo SDK 57, TypeScript 5.x, Supabase Realtime, React Native
-- **Mechanics:** Sub-50ms synchronized multiplayer logic and memory duels over Supabase Realtime channels with persistent ELO rating and anti-cheat state verification.
-
----
-
-### 8. [NammaFix AI — Civic Infrastructure Reporting with 3D Matrix](https://github.com/Afnan-0206/nammafix-ai)
-*Civic grievance redressal portal integrating interactive Three.js 3D city ward visualization.*
-
-- **Stack:** React 18, Vite, Three.js, Tailwind CSS, React Router
-- **Mechanics:** Classifies municipal defect reports, computes automated severity scores (0–100), and projects live ward-level status over an interactive Three.js 3D infrastructure model.
-
----
-
-## 🌐 Open Source Contributions
-
-| Repository | Status | Impact & Contribution Details |
-| :--- | :---: | :--- |
-| **[prometheus/client_js](https://github.com/prometheus/client_js)** | `OPEN` | **[PR #857](https://github.com/prometheus/client_js/pull/857)**: Implemented `zero()` method for `Summary` metric types with comprehensive unit tests (`test/summaryTest.js`) and TypeScript type definitions (`index.d.ts`). |
-| **[Create-Node-App/cna-templates](https://github.com/Create-Node-App/cna-templates)** | `MERGED` | **[PR #331](https://github.com/Create-Node-App/cna-templates/pull/331)**: Authored maintainer onboarding guide, environment setup workflow, and configuration documentation for Next.js + Tailwind CSS. |
-
----
-
-## 💻 Technical Matrix
-
-```
-┌──────────────────┬────────────────────────────────────────────────────────────────────────┐
-│ Domain           │ Technologies & Tooling                                                 │
-├──────────────────┼────────────────────────────────────────────────────────────────────────┤
-│ Languages        │ C++20, TypeScript, Python 3.12, JavaScript (ES6+), SQL                 │
-│ AI & Agents      │ Multi-Agent DAGs, Google Gemini API, Claude 3.5 Sonnet, Ollama,        │
-│                  │ Cloudflare Workers AI (LLaMA 3.2), LangChain, Decision Tree Engines    │
-│ Systems & Perf   │ Concurrency Verification (SCC/BFS), LLM Load Testing (TTFT/ITL),      │
-│                  │ Server-Sent Events (SSE), WebSockets, AsyncIO                          │
-│ Frontend & 3D    │ React 18/19, Next.js, Vite, Three.js, React Native (Expo), Tailwind    │
-│ Backend & Data   │ Node.js, Express, FastAPI, PostgreSQL 17, SQLite, Supabase, Redis      │
-│ DevOps & Cloud   │ Cloudflare Workers/Pages, Docker, Render, Vercel, Prometheus, Git       │
-└──────────────────┴────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-<div align="center">
-  <sub>Designed & engineered by <b>Afnan B.R.</b> — every pixel, every agent, every API.</sub>
-</div>
+**Systems** · Go, C++20, Python, PostgreSQL<br>
+**Applications** · TypeScript, React, React Native, FastAPI, Node.js<br>
+**Infrastructure** · Docker, GitHub Actions, Cloudflare Workers, Ollama

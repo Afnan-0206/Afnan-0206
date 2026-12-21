@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" width="520" height="180" role="img">
+<title>BizPilot AI</title>
+<defs>
+ <radialGradient id="bg" cx=".78" cy=".4" r=".75"><stop stop-color="#172d51"/><stop offset="1" stop-color="#090f1e"/></radialGradient>
+ <linearGradient id="edge"><stop stop-color="#66f8d2"/><stop offset=".53" stop-color="#6cacff"/><stop offset="1" stop-color="#ba9aff"/></linearGradient>
+ <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#809ac3" opacity=".26"/></pattern>
+ <style>text{font-family:Arial,sans-serif;fill:#f6f9ff}.mono{font-family:Consolas,monospace;letter-spacing:1.4px}@media (prefers-reduced-motion:reduce){.pulse{display:none}}</style>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="url(#bg)"/>
+<rect width="100%" height="100%" rx="20" fill="url(#dots)"/><text x="26" y="40" font-size="14" font-weight="600" class="mono" style="fill:#ba9aff">03    AGENT WORKFLOWS</text><text x="24" y="101" font-size="40" font-weight="700" class="" style="fill:#fff">BizPilot AI</text><text x="26" y="147" font-size="18" font-weight="400" class="" style="fill:#b1c9e9">Customer message to invoice</text><path d="M342 44H364L397 90H420" stroke="#ba9aff" stroke-width="2" opacity="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="342" cy="44" r="10" fill="#ba9aff" opacity=".12"/><circle cx="342" cy="44" r="4" fill="#ba9aff"/><path d="M342 90H364L397 90H420" stroke="#ba9aff" stroke-width="2" opacity="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="342" cy="90" r="10" fill="#ba9aff" opacity=".12"/><circle cx="342" cy="90" r="4" fill="#ba9aff"/><path d="M342 136H364L397 90H420" stroke="#ba9aff" stroke-width="2" opacity="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="342" cy="136" r="10" fill="#ba9aff" opacity=".12"/><circle cx="342" cy="136" r="4" fill="#ba9aff"/><path d="M420 53h42l16 16v58h-58Z" stroke="#ba9aff" stroke-width="2" opacity="1" fill="#192646" stroke-linejoin="round" stroke-linecap="round"/><path d="M433 79h30m-30 12h30m-30 12h17" stroke="#66f8d2" stroke-width="2" opacity="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
