@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 140" width="1080" height="140" font-family="Georgia,serif">
 <rect width="1080" height="140" rx="6" fill="#f5e6c9"/>
-<text x="32" y="69" font-size="43" font-weight="bold" fill="#25332e">12</text>
+<text x="32" y="69" font-size="43" font-weight="bold" fill="#25332e">20</text>
 <text x="32" y="103" font-size="20" fill="#43594a">Merged PRs</text>
-<text x="228" y="69" font-size="43" font-weight="bold" fill="#25332e">5</text>
+<text x="228" y="69" font-size="43" font-weight="bold" fill="#25332e">6</text>
 <text x="228" y="103" font-size="20" fill="#43594a">Repos merged into</text>
-<text x="424" y="69" font-size="43" font-weight="bold" fill="#25332e">16</text>
+<text x="424" y="69" font-size="43" font-weight="bold" fill="#25332e">8</text>
 <text x="424" y="103" font-size="20" fill="#43594a">Open PRs</text>
 <text x="620" y="69" font-size="43" font-weight="bold" fill="#25332e">29</text>
 <text x="620" y="103" font-size="20" fill="#43594a">Stars earned</text>
@@ -14,10 +14,10 @@
 <rect x="875" y="68" width="12" height="4" rx="3" fill="#c7b999"><title>2026-04 / 0 merged</title></rect>
 <rect x="894" y="68" width="12" height="4" rx="3" fill="#c7b999"><title>2026-05 / 0 merged</title></rect>
 <rect x="913" y="68" width="12" height="4" rx="3" fill="#c7b999"><title>2026-06 / 0 merged</title></rect>
-<rect x="932" y="41" width="12" height="31" rx="3" fill="#ae5336"><title>2026-07 / 3 merged</title></rect>
+<rect x="932" y="56" width="12" height="16" rx="3" fill="#ae5336"><title>2026-07 / 3 merged</title></rect>
 <rect x="951" y="68" width="12" height="4" rx="3" fill="#c7b999"><title>2026-08 / 0 merged</title></rect>
-<rect x="970" y="50" width="12" height="22" rx="3" fill="#ae5336"><title>2026-09 / 2 merged</title></rect>
+<rect x="970" y="60" width="12" height="12" rx="3" fill="#ae5336"><title>2026-09 / 2 merged</title></rect>
 <rect x="989" y="68" width="12" height="4" rx="3" fill="#c7b999"><title>2026-10 / 0 merged</title></rect>
-<rect x="1008" y="59" width="12" height="13" rx="3" fill="#ae5336"><title>2026-11 / 1 merged</title></rect>
-<rect x="1027" y="14" width="12" height="58" rx="3" fill="#ae5336"><title>2026-12 / 6 merged</title></rect>
+<rect x="1008" y="64" width="12" height="8" rx="3" fill="#ae5336"><title>2026-11 / 1 merged</title></rect>
+<rect x="1027" y="14" width="12" height="58" rx="3" fill="#ae5336"><title>2026-12 / 14 merged</title></rect>
 <text x="815" y="103" font-size="18" fill="#43594a">Merges · last 12 months</text></svg>

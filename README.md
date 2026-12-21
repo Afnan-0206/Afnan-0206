@@ -12,15 +12,14 @@ Hey, I’m Afnan. I write Go, C++ and Python. Lately I’ve been chasing race co
 
 ### From the bug diary
 
-[**Two runs, one ID.**](https://github.com/dagucloud/dagu/pull/5377) Dagu keeps temporary runs and regular runs in separate directories. Each checked the other directory before taking an ID. Both could check while the directories were still empty.
+**Two loops, one overwritten report.** In [Dagu](https://github.com/dagucloud/dagu/pull/5373), every iteration of a browser step wrote to the same `write-gate.json`. Even using the inner loop’s index would leave two different items called `inner[0]`. I used the full path, so `outer[0]/inner[0]` and `outer[1]/inner[0]` keep separate reports.
 
-I gave two goroutines the same ID and a shared starting signal. Three races, three double bookings. [The test and proposed fix](https://github.com/dagucloud/dagu/pull/5377/files) fit in one PR.
+That was one of [8 merged Dagu PRs](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206). I also [cut the wait for downloads on idle pages](https://github.com/dagucloud/dagu/pull/5369) and [added a full-screen YAML editor](https://github.com/dagucloud/dagu/pull/5367) that keeps unsaved changes and undo history.
 
 <details>
-<summary>Two smaller fixes that shipped</summary>
+<summary>Another Dagu bug I reproduced</summary>
 
-- [Entire Graph](https://github.com/entireio/entire-graph/pull/446) · A session crosses midnight. Which calls belong in today’s usage report?
-- [OpenJarvis](https://github.com/open-jarvis/OpenJarvis/pull/1321) · Made room for the approval bell so other controls don’t cover it.
+Dagu keeps temporary runs and regular runs in separate directories. Each could check the other directory while both were still empty. I gave two goroutines the same ID and a shared starting signal. Three races, three double bookings. [My test and proposed fix](https://github.com/dagucloud/dagu/pull/5377/files) put the check and creation under one lock.
 
 </details>
 
@@ -45,14 +44,18 @@ I gave two goroutines the same ID and a shared starting signal. Three races, thr
 
 ### Open source
 
+- [Entire Graph](https://github.com/entireio/entire-graph/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) / 6 merged PRs across Go and Python. [Fixed usage reports](https://github.com/entireio/entire-graph/pull/446) so a session crossing midnight only contributes calls inside the requested time range.
+- [OpenJarvis](https://github.com/open-jarvis/OpenJarvis/pull/1321) / Fixed a layout collision that hid the approval bell.
+- In my own project, Clarify by Example, I added [accessible JSON errors](https://github.com/Afnan-0206/clarify-by-examples/pull/14) and a [command to validate an entire folder](https://github.com/Afnan-0206/clarify-by-examples/pull/16).
+
 <!-- activity:start -->
-![12 merged PRs across 5 external repositories, 16 open PRs, 29 stars on original repositories](assets/activity.svg)
+![20 merged PRs across 6 external repositories, 8 open PRs, 29 stars on original repositories](assets/activity.svg)
 
 **Last three merges**
 
-- [entireio/entire-graph #441](https://github.com/entireio/entire-graph/pull/441) · 2026-12-21
-- [entireio/entire-graph #444](https://github.com/entireio/entire-graph/pull/444) · 2026-12-20
-- [entireio/entire-graph #443](https://github.com/entireio/entire-graph/pull/443) · 2026-12-20
+- [dagucloud/dagu #5373](https://github.com/dagucloud/dagu/pull/5373) · 2026-12-21
+- [dagucloud/dagu #5369](https://github.com/dagucloud/dagu/pull/5369) · 2026-12-21
+- [dagucloud/dagu #5370](https://github.com/dagucloud/dagu/pull/5370) · 2026-12-21
 <!-- activity:end -->
 
 [All merged work](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged+-user%3AAfnan-0206&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Aopen+-user%3AAfnan-0206&type=pullrequests) · [Daily refresh](scripts/refresh.py)
