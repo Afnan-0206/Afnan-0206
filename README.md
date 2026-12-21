@@ -4,6 +4,10 @@
 
 Hey, I’m Afnan. I write Go, C++ and Python. Lately I’ve been chasing race conditions in workflow engines.
 
+<!-- merge-summary:start -->
+[**83 merged PRs**](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests) across **12 public repositories** · **15 linked issues closed**
+<!-- merge-summary:end -->
+
 ### Try these in your browser
 
 **[Clarify by Example](https://github.com/Afnan-0206/clarify-by-examples)** / A table has 32 matches and the page shows 10. How many rows should the CSV contain? [Pick a rule and test both exports](https://afnan-0206.github.io/clarify-by-examples/).
@@ -14,7 +18,7 @@ Hey, I’m Afnan. I write Go, C++ and Python. Lately I’ve been chasing race co
 
 **Two loops, one overwritten report.** In [Dagu](https://github.com/dagucloud/dagu/pull/5373), every iteration of a browser step wrote to the same `write-gate.json`. Even using the inner loop’s index would leave two different items called `inner[0]`. I used the full path, so `outer[0]/inner[0]` and `outer[1]/inner[0]` keep separate reports.
 
-That was one of [8 merged Dagu PRs](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206). I also [cut the wait for downloads on idle pages](https://github.com/dagucloud/dagu/pull/5369) and [added a full-screen YAML editor](https://github.com/dagucloud/dagu/pull/5367) that keeps unsaved changes and undo history.
+That was one of <!-- dagu:start -->8<!-- dagu:end --> [merged Dagu PRs](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206). I also [cut the wait for downloads on idle pages](https://github.com/dagucloud/dagu/pull/5369) and [added a full-screen YAML editor](https://github.com/dagucloud/dagu/pull/5367) that keeps unsaved changes and undo history.
 
 <details>
 <summary>Another Dagu bug I reproduced</summary>
@@ -44,18 +48,45 @@ Dagu keeps temporary runs and regular runs in separate directories. Each could c
 
 ### Open source
 
-- [Entire Graph](https://github.com/entireio/entire-graph/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) / 6 merged PRs across Go and Python. [Fixed usage reports](https://github.com/entireio/entire-graph/pull/446) so a session crossing midnight only contributes calls inside the requested time range.
+- [Entire Graph](https://github.com/entireio/entire-graph/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) / <!-- entire:start -->6<!-- entire:end --> merged PRs across Go and Python. [Fixed usage reports](https://github.com/entireio/entire-graph/pull/446) so a session crossing midnight only contributes calls inside the requested time range.
 - [OpenJarvis](https://github.com/open-jarvis/OpenJarvis/pull/1321) / Fixed a layout collision that hid the approval bell.
 - In my own project, Clarify by Example, I added [accessible JSON errors](https://github.com/Afnan-0206/clarify-by-examples/pull/14) and a [command to validate an entire folder](https://github.com/Afnan-0206/clarify-by-examples/pull/16).
 
 <!-- activity:start -->
+#### Contributions to other repositories
+
 ![20 merged PRs across 6 external repositories, 8 open PRs, 29 stars on original repositories](assets/activity.svg)
 
-**Last three merges**
+<details>
+<summary>Public merges by repository</summary>
+
+| External repositories | Merged PRs |
+| --- | ---: |
+| [dagucloud/dagu](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 8 |
+| [entireio/entire-graph](https://github.com/entireio/entire-graph/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 6 |
+| [firstcontributions/first-contributions](https://github.com/firstcontributions/first-contributions/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 2 |
+| [Keerthanx-Reddy/HypeFoge](https://github.com/Keerthanx-Reddy/HypeFoge/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 2 |
+| [Create-Node-App/cna-templates](https://github.com/Create-Node-App/cna-templates/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 1 |
+| [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 1 |
+
+| My repositories | Merged PRs |
+| --- | ---: |
+| [Afnan-0206/IsoCheck](https://github.com/Afnan-0206/IsoCheck/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 40 |
+| [Afnan-0206/FieldNote](https://github.com/Afnan-0206/FieldNote/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 10 |
+| [Afnan-0206/nammafix-ai](https://github.com/Afnan-0206/nammafix-ai/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 8 |
+| [Afnan-0206/clarify-by-examples](https://github.com/Afnan-0206/clarify-by-examples/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 2 |
+| [Afnan-0206/ganesha](https://github.com/Afnan-0206/ganesha/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 2 |
+| [Afnan-0206/Kavach](https://github.com/Afnan-0206/Kavach/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 1 |
+
+The issue count includes distinct public issues that are currently closed and linked for closure by my merged PRs. A PR can link several issues or none.
+
+</details>
+
+**Latest external merges**
 
 - [dagucloud/dagu #5373](https://github.com/dagucloud/dagu/pull/5373) · 2026-12-21
 - [dagucloud/dagu #5369](https://github.com/dagucloud/dagu/pull/5369) · 2026-12-21
 - [dagucloud/dagu #5370](https://github.com/dagucloud/dagu/pull/5370) · 2026-12-21
 <!-- activity:end -->
 
-[All merged work](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged+-user%3AAfnan-0206&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Aopen+-user%3AAfnan-0206&type=pullrequests) · [Daily refresh](scripts/refresh.py)
+[External merges](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged+-user%3AAfnan-0206&type=pullrequests) · [Open external PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Aopen+-user%3AAfnan-0206&type=pullrequests) · [Hourly refresh](scripts/refresh.py)

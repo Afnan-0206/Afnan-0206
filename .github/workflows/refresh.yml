@@ -1,7 +1,7 @@
 name: Refresh public profile
 on:
   schedule:
-    - cron: '17 2 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
