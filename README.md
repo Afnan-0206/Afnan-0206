@@ -1,79 +1,35 @@
-<h1 align="center"><img src="assets/header.svg" alt="Afnan B.R. — Systems Engineer and AI Product Builder in Bengaluru, India" width="100%"></h1>
+![Afnan B.R. in Bengaluru, India. A green and yellow auto passes the skyline at sunset.](assets/bengaluru.png)
 
-<p align="center">
-  <a href="https://afnan-portfolio-eta.vercel.app/"><b>Portfolio ↗</b></a> &nbsp; · &nbsp;
-  <a href="https://afnan-portfolio-eta.vercel.app/afnan-br-resume.pdf"><b>Résumé PDF</b></a> &nbsp; · &nbsp;
-  <a href="https://www.linkedin.com/in/afnan-391912363"><b>LinkedIn</b></a> &nbsp; · &nbsp;
-  <a href="mailto:brafnan26@gmail.com"><b>Email</b></a>
-</p>
+[Portfolio](https://afnan-portfolio-eta.vercel.app/) · [Résumé](https://afnan-portfolio-eta.vercel.app/afnan-br-resume.pdf) · [LinkedIn](https://www.linkedin.com/in/afnan-391912363) · [Email](mailto:brafnan26@gmail.com)
 
-I build tools that help engineers answer two questions. **What went wrong under load? How can we reproduce it?** My projects range from database isolation checks to measuring how long people wait for an AI response.
+Hey, I’m Afnan. I write Go, C++ and Python. Lately I’ve been chasing race conditions in workflow engines.
 
-## Open source
+### From the bug diary
 
-<!-- activity:start -->
-![12 merged PRs across 5 external repositories, 16 open PRs, 29 stars on original repositories](assets/activity.svg)
+[**Two runs, one ID.**](https://github.com/dagucloud/dagu/pull/5377) Dagu keeps temporary runs and regular runs in separate directories. Each checked the other directory before taking an ID. Both could check while the directories were still empty.
 
-**Recently merged**
-
-- [entireio/entire-graph #441](https://github.com/entireio/entire-graph/pull/441) · 2026-12-21
-- [entireio/entire-graph #444](https://github.com/entireio/entire-graph/pull/444) · 2026-12-20
-- [entireio/entire-graph #443](https://github.com/entireio/entire-graph/pull/443) · 2026-12-20
-<!-- activity:end -->
-
-[All merged PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged+-user%3AAfnan-0206&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Aopen+-user%3AAfnan-0206&type=pullrequests) · [How the numbers update](scripts/refresh.py)
-
-### Changes worth a closer look
-
-- **[Entire Graph](https://github.com/entireio/entire-graph/pull/446)** · Fixed usage reporting for sessions that cross a time boundary. The report counts calls within the requested window instead of counting the entire session. [More merged work](https://github.com/entireio/entire-graph/pulls?q=is%3Apr+author%3AAfnan-0206+is%3Amerged)
-- **[Dagu](https://github.com/dagucloud/dagu/pull/5377)** · Reproduced a race where two workflow runs could claim the same ID. Proposed a shared lock and a regression test using two independent repositories. [Queue recovery PR](https://github.com/dagucloud/dagu/pull/5375)
-- **[OpenJarvis](https://github.com/open-jarvis/OpenJarvis/pull/1321)** · Fixed a layout collision that obscured the approval bell.
+I gave two goroutines the same ID and a shared starting signal. Three races, three double bookings. [The test and proposed fix](https://github.com/dagucloud/dagu/pull/5377/files) fit in one PR.
 
 <details>
-<summary><b>How I tested the Dagu race</b></summary>
+<summary>Two smaller fixes that shipped</summary>
 
-Two separate stores hold persistent and temporary runs. Each could check the other store, see the ID was free, then create a run before its peer finished.
-
-I started both requests together against the same directories. Both succeeded in three consecutive runs. With the proposed lock around the lookup and creation, five test rounds passed. The test requires one success and one duplicate-ID error.
-
-[Read the regression test and patch](https://github.com/dagucloud/dagu/pull/5377/files)
+- [Entire Graph](https://github.com/entireio/entire-graph/pull/446) · A session crosses midnight. Which calls belong in today’s usage report?
+- [OpenJarvis](https://github.com/open-jarvis/OpenJarvis/pull/1321) · Made room for the approval bell so other controls don’t cover it.
 
 </details>
 
-More contributions · [Prometheus client metrics](https://github.com/prometheus/client_js/pull/857) · [Create Node App onboarding](https://github.com/Create-Node-App/cna-templates/pull/331)
+### On my workbench
 
-## Selected projects
+**[IsoCheck](https://github.com/Afnan-0206/IsoCheck)** · Give it a log of database reads and writes. It looks for cycles that reveal isolation problems. [Try the playground ↗](https://isocheck.pages.dev/#/playground)
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Afnan-0206/IsoCheck"><img src="assets/isocheck.svg" width="100%" alt="IsoCheck · C++20 and PostgreSQL"></a>
-<p>Finds isolation anomalies in concurrent SQL transactions and shows the cycle of reads and writes behind each failure.</p>
-<a href="https://isocheck.pages.dev/#/playground"><b>Try the playground ↗</b></a> · <a href="https://github.com/Afnan-0206/IsoCheck">Code</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/Afnan-0206/inferLoad"><img src="assets/inferload.svg" width="100%" alt="InferLoad · Python and FastAPI"></a>
-<p>Tests how an LLM server handles concurrent requests. Separates the wait for the first token from delays between tokens.</p>
-<a href="https://github.com/Afnan-0206/inferLoad"><b>Explore the benchmarks ↗</b></a>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<a href="https://github.com/Afnan-0206/BizPilot"><img src="assets/bizpilot.svg" width="100%" alt="BizPilot AI · Customer message to invoice"></a>
-<p>Turns a customer inquiry into an invoice by extracting order details, checking prices and drafting the document.</p>
-<a href="https://biz-pilot.vercel.app/"><b>Open demo ↗</b></a> · <a href="https://github.com/Afnan-0206/BizPilot">Code</a>
-</td>
-<td valign="top">
-<a href="https://github.com/Afnan-0206/FieldNote"><img src="assets/fieldnote.svg" width="100%" alt="FieldNote · React and Ollama"></a>
-<p>A nature journal that stores observations on your device. Turn rough notes into structured entries with a local or hosted model.</p>
-<a href="https://fieldnote-byg.pages.dev/"><b>Start a journal ↗</b></a> · <a href="https://github.com/Afnan-0206/FieldNote">Code</a>
-</td>
-</tr>
-</table>
+**[InferLoad](https://github.com/Afnan-0206/inferLoad)** · An LLM can feel slow for two very different reasons. You wait ages for the first word, or the answer keeps stalling halfway through. InferLoad measures both as more people hit the server.
+
+**[FieldNote](https://github.com/Afnan-0206/FieldNote)** · A small detour outdoors. A nature journal that keeps observations on your device and turns rough notes into field entries. [Take a look ↗](https://fieldnote-byg.pages.dev/)
 
 <details>
-<summary><b>Four more builds</b> · payments, multiplayer and civic tech</summary>
+<summary>Also in the drawer</summary>
 
+- [BizPilot](https://github.com/Afnan-0206/BizPilot) turns a customer message into an itemised invoice. [Demo](https://biz-pilot.vercel.app/)
 - [Setu](https://github.com/Afnan-0206/setu-reconcile) matches payment records to invoices and explains ambiguous matches.
 - [Recoup](https://github.com/Afnan-0206/recoup) diagnoses failed payments and suggests when to retry.
 - [Cortex](https://github.com/Afnan-0206/Cortex) pairs players for live memory and logic challenges.
@@ -81,8 +37,16 @@ More contributions · [Prometheus client metrics](https://github.com/prometheus/
 
 </details>
 
-## Tools I work with
+### Open source
 
-**Systems** · Go, C++20, Python, PostgreSQL<br>
-**Applications** · TypeScript, React, React Native, FastAPI, Node.js<br>
-**Infrastructure** · Docker, GitHub Actions, Cloudflare Workers, Ollama
+<!-- activity:start -->
+![12 merged PRs across 5 external repositories, 16 open PRs, 29 stars on original repositories](assets/activity.svg)
+
+**Last three merges**
+
+- [entireio/entire-graph #441](https://github.com/entireio/entire-graph/pull/441) · 2026-12-21
+- [entireio/entire-graph #444](https://github.com/entireio/entire-graph/pull/444) · 2026-12-20
+- [entireio/entire-graph #443](https://github.com/entireio/entire-graph/pull/443) · 2026-12-20
+<!-- activity:end -->
+
+[All merged work](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged+-user%3AAfnan-0206&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Aopen+-user%3AAfnan-0206&type=pullrequests) · [Daily refresh](scripts/refresh.py)

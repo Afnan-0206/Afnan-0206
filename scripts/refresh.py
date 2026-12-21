@@ -50,20 +50,20 @@ today = dt.datetime.now(dt.timezone.utc).date()
 base = today.year * 12 + today.month - 1
 keys = [f"{i // 12}-{i % 12 + 1:02}" for i in range(base - 11, base + 1)]
 high = max(1, max(months[k] for k in keys))
-svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 140" width="1080" height="140" font-family="Arial,sans-serif">',
-       '<rect width="1080" height="140" rx="18" fill="#0e192d"/>']
+svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 140" width="1080" height="140" font-family="Georgia,serif">',
+       '<rect width="1080" height="140" rx="6" fill="#f5e6c9"/>']
 for i, (label, value) in enumerate([("Merged PRs", len(merged)), ("Repos merged into", len(names)),
                                     ("Open PRs", len(opened)), ("Stars earned", stars)]):
     x = 32 + 196 * i
-    svg.append(f'<text x="{x}" y="69" font-size="43" font-weight="bold" fill="#66f8d2">{value}</text>')
-    svg.append(f'<text x="{x}" y="103" font-size="19" fill="#d4e4ff">{label}</text>')
+    svg.append(f'<text x="{x}" y="69" font-size="43" font-weight="bold" fill="#25332e">{value}</text>')
+    svg.append(f'<text x="{x}" y="103" font-size="20" fill="#43594a">{label}</text>')
 for i, k in enumerate(keys):
     h = 4 + round(54 * months[k] / high)
-    color = "#9aabff" if months[k] else "#344665"
+    color = "#ae5336" if months[k] else "#c7b999"
     svg.append(f'<rect x="{818+i*19}" y="{72-h}" width="12" height="{h}" rx="3" fill="{color}"><title>{k} / {months[k]} merged</title></rect>')
-svg.append('<text x="815" y="103" font-size="18" fill="#d4e4ff">Merges · last 12 months</text></svg>')
+svg.append('<text x="815" y="103" font-size="18" fill="#43594a">Merges · last 12 months</text></svg>')
 alt = f"{len(merged)} merged PRs across {len(names)} external repositories, {len(opened)} open PRs, {stars} stars on original repositories"
-lines = [f"![{alt}](assets/activity.svg)", "", "**Recently merged**", ""]
+lines = [f"![{alt}](assets/activity.svg)", "", "**Last three merges**", ""]
 for pr in merged[:3]:
     repo = pr["repository_url"].split("/repos/")[1]
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
