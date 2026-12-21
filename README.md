@@ -4,6 +4,12 @@
 
 Hey, I’m Afnan. I write Go, C++ and Python. Lately I’ve been chasing race conditions in workflow engines.
 
+### Try these in your browser
+
+**[Clarify by Example](https://github.com/Afnan-0206/clarify-by-examples)** / A table has 32 matches and the page shows 10. How many rows should the CSV contain? [Pick a rule and test both exports](https://afnan-0206.github.io/clarify-by-examples/).
+
+**[BolKhata](https://github.com/Afnan-0206/BolKhata)** / A voice ledger for kirana shops. Say who owes what in Hindi, Hinglish, Kannada, Tamil or English, then check the entry before saving. [Try the demo](https://bolkhata.pages.dev/).
+
 ### From the bug diary
 
 [**Two runs, one ID.**](https://github.com/dagucloud/dagu/pull/5377) Dagu keeps temporary runs and regular runs in separate directories. Each checked the other directory before taking an ID. Both could check while the directories were still empty.
