@@ -5,7 +5,7 @@
 Hey, I’m Afnan. I write Go, C++ and Python. Lately I’ve been chasing race conditions in workflow engines.
 
 <!-- merge-summary:start -->
-[**88 merged PRs**](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests) across **12 public repositories** · **20 linked issues closed**
+[**95 merged PRs**](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests) across **12 public repositories** · **26 linked issues closed**
 <!-- merge-summary:end -->
 
 ### Try these in your browser
@@ -18,7 +18,7 @@ Hey, I’m Afnan. I write Go, C++ and Python. Lately I’ve been chasing race co
 
 **Two loops, one overwritten report.** In [Dagu](https://github.com/dagucloud/dagu/pull/5373), every iteration of a browser step wrote to the same `write-gate.json`. Even using the inner loop’s index would leave two different items called `inner[0]`. I used the full path, so `outer[0]/inner[0]` and `outer[1]/inner[0]` keep separate reports.
 
-That was one of <!-- dagu:start -->8<!-- dagu:end --> [merged Dagu PRs](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206). I also [cut the wait for downloads on idle pages](https://github.com/dagucloud/dagu/pull/5369) and [added a full-screen YAML editor](https://github.com/dagucloud/dagu/pull/5367) that keeps unsaved changes and undo history.
+That was one of <!-- dagu:start -->15<!-- dagu:end --> [merged Dagu PRs](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206). I also [cut the wait for downloads on idle pages](https://github.com/dagucloud/dagu/pull/5369) and [added a full-screen YAML editor](https://github.com/dagucloud/dagu/pull/5367) that keeps unsaved changes and undo history.
 
 <details>
 <summary>Another Dagu bug I reproduced</summary>
@@ -55,14 +55,14 @@ Dagu keeps temporary runs and regular runs in separate directories. Each could c
 <!-- activity:start -->
 #### Contributions to other repositories
 
-![20 merged PRs across 6 external repositories, 8 open PRs, 29 stars on original repositories](assets/activity.svg)
+![27 merged PRs across 6 external repositories, 1 open PRs, 30 stars on original repositories](assets/activity.svg)
 
 <details>
 <summary>Public merges by repository</summary>
 
 | External repositories | Merged PRs |
 | --- | ---: |
-| [dagucloud/dagu](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 8 |
+| [dagucloud/dagu](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 15 |
 | [entireio/entire-graph](https://github.com/entireio/entire-graph/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 6 |
 | [firstcontributions/first-contributions](https://github.com/firstcontributions/first-contributions/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 2 |
 | [Keerthanx-Reddy/HypeFoge](https://github.com/Keerthanx-Reddy/HypeFoge/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 2 |
@@ -84,9 +84,9 @@ The issue count includes distinct public issues that are currently closed and li
 
 **Latest external merges**
 
-- [dagucloud/dagu #5373](https://github.com/dagucloud/dagu/pull/5373) · 2026-12-21
-- [dagucloud/dagu #5369](https://github.com/dagucloud/dagu/pull/5369) · 2026-12-21
-- [dagucloud/dagu #5370](https://github.com/dagucloud/dagu/pull/5370) · 2026-12-21
+- [dagucloud/dagu #5372](https://github.com/dagucloud/dagu/pull/5372) · 2026-12-22
+- [dagucloud/dagu #5371](https://github.com/dagucloud/dagu/pull/5371) · 2026-12-22
+- [dagucloud/dagu #5375](https://github.com/dagucloud/dagu/pull/5375) · 2026-12-22
 <!-- activity:end -->
 
 [External merges](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged+-user%3AAfnan-0206&type=pullrequests) · [Open external PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Aopen+-user%3AAfnan-0206&type=pullrequests) · [Hourly refresh](scripts/refresh.py)
