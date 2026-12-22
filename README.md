@@ -5,7 +5,7 @@
 Hey, I’m Afnan. I write Go, C++ and Python. Lately I’ve been chasing race conditions in workflow engines.
 
 <!-- merge-summary:start -->
-[**83 merged PRs**](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests) across **12 public repositories** · **15 linked issues closed**
+[**88 merged PRs**](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests) across **12 public repositories** · **20 linked issues closed**
 <!-- merge-summary:end -->
 
 ### Try these in your browser
@@ -74,7 +74,7 @@ Dagu keeps temporary runs and regular runs in separate directories. Each could c
 | [Afnan-0206/IsoCheck](https://github.com/Afnan-0206/IsoCheck/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 40 |
 | [Afnan-0206/FieldNote](https://github.com/Afnan-0206/FieldNote/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 10 |
 | [Afnan-0206/nammafix-ai](https://github.com/Afnan-0206/nammafix-ai/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 8 |
-| [Afnan-0206/clarify-by-examples](https://github.com/Afnan-0206/clarify-by-examples/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 2 |
+| [Afnan-0206/clarify-by-examples](https://github.com/Afnan-0206/clarify-by-examples/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 7 |
 | [Afnan-0206/ganesha](https://github.com/Afnan-0206/ganesha/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 2 |
 | [Afnan-0206/Kavach](https://github.com/Afnan-0206/Kavach/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) | 1 |
 
