@@ -6,7 +6,7 @@
 <text x="228" y="103" font-size="20" fill="#43594a">Repos merged into</text>
 <text x="424" y="69" font-size="43" font-weight="bold" fill="#25332e">1</text>
 <text x="424" y="103" font-size="20" fill="#43594a">Open PRs</text>
-<text x="620" y="69" font-size="43" font-weight="bold" fill="#25332e">30</text>
+<text x="620" y="69" font-size="43" font-weight="bold" fill="#25332e">33</text>
 <text x="620" y="103" font-size="20" fill="#43594a">Stars earned</text>
 <rect x="818" y="68" width="12" height="4" rx="3" fill="#c7b999"><title>2026-01 / 0 merged</title></rect>
 <rect x="837" y="68" width="12" height="4" rx="3" fill="#c7b999"><title>2026-02 / 0 merged</title></rect>

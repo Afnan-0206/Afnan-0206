@@ -55,7 +55,7 @@ Dagu keeps temporary runs and regular runs in separate directories. Each could c
 <!-- activity:start -->
 #### Contributions to other repositories
 
-![27 merged PRs across 6 external repositories, 1 open PRs, 30 stars on original repositories](assets/activity.svg)
+![27 merged PRs across 6 external repositories, 1 open PRs, 33 stars on original repositories](assets/activity.svg)
 
 <details>
 <summary>Public merges by repository</summary>
