@@ -33,14 +33,13 @@ Dagu keeps temporary runs and regular runs in separate directories. Each could c
 
 **[InferLoad](https://github.com/Afnan-0206/inferLoad)** · An LLM can feel slow for two very different reasons. You wait ages for the first word, or the answer keeps stalling halfway through. InferLoad measures both as more people hit the server.
 
-**[FieldNote](https://github.com/Afnan-0206/FieldNote)** · A small detour outdoors. A nature journal that keeps observations on your device and turns rough notes into field entries. [Take a look ↗](https://fieldnote-byg.pages.dev/)
+**[FieldNote](https://github.com/Afnan-0206/FieldNote)** · A small detour outdoors. A nature journal that keeps entries in browser storage and turns rough notes into field entries. Local and hosted AI inference are separate options. [Take a look ↗](https://fieldnote-byg.pages.dev/)
 
 <details>
 <summary>Also in the drawer</summary>
 
 - [BizPilot](https://github.com/Afnan-0206/BizPilot) turns a customer message into an itemised invoice. [Demo](https://biz-pilot.vercel.app/)
 - [Setu](https://github.com/Afnan-0206/setu-reconcile) matches payment records to invoices and explains ambiguous matches.
-- [Recoup](https://github.com/Afnan-0206/recoup) diagnoses failed payments and suggests when to retry.
 - [Cortex](https://github.com/Afnan-0206/Cortex) pairs players for live memory and logic challenges.
 - [NammaFix AI](https://github.com/Afnan-0206/nammafix-ai) maps civic reports onto a 3D view of city wards.
 
