@@ -1,55 +1,59 @@
 ![Afnan B.R. in Bengaluru, India. A green and yellow auto passes the skyline at sunset.](assets/bengaluru.png)
 
+# Hey, I'm Afnan B.R.
+
+**Computer Science (AI & ML) student · Backend, systems and reliable AI**
+
+I write Go, C++ and Python, with TypeScript and React for the interfaces that make systems usable. I’m interested in what happens when software is under pressure: race conditions, concurrent transactions, inference latency and fair resource allocation.
+
 [Portfolio](https://afnan-portfolio-eta.vercel.app/) · [Résumé](https://afnan-portfolio-eta.vercel.app/afnan-br-resume.pdf) · [LinkedIn](https://www.linkedin.com/in/afnan-391912363) · [Email](mailto:brafnan26@gmail.com)
 
-Hey, I’m Afnan. I write Go, C++ and Python. Lately I’ve been chasing race conditions in workflow engines.
+## Selected engineering projects
 
-<!-- merge-summary:start -->
-[**95 merged PRs**](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests) across **12 public repositories** · **26 linked issues closed**
-<!-- merge-summary:end -->
+| Project | What it explores | Try it |
+| --- | --- | --- |
+| **[InferLoad](https://github.com/Afnan-0206/inferLoad)** | Measure first-token latency, throughput and failures as concurrent inference requests increase. | [Mock benchmark demo](https://inferload.onrender.com/) |
+| **[IsoCheck](https://github.com/Afnan-0206/IsoCheck)** | Find SQL transaction isolation anomalies by analysing concurrent read/write histories. | [Interactive playground](https://isocheck.pages.dev/#/playground) |
+| **[FairLane](https://github.com/Afnan-0206/FairLane)** | Compare FIFO, round-robin and token-aware scheduling in a reproducible Go-based LLM-serving simulator. | [Run locally](https://github.com/Afnan-0206/FairLane#start-here--interactive-workbench) |
 
-### Try these in your browser
+## Open-source contributions
 
-**[Clarify by Example](https://github.com/Afnan-0206/clarify-by-examples)** / A table has 32 matches and the page shows 10. How many rows should the CSV contain? [Pick a rule and test both exports](https://afnan-0206.github.io/clarify-by-examples/).
+I enjoy finding reproducible edge cases, writing regression tests and making fixes easier to review.
 
-**[BolKhata](https://github.com/Afnan-0206/BolKhata)** / A voice ledger for kirana shops. Say who owes what in Hindi, Hinglish, Kannada, Tamil or English, then check the entry before saving. [Try the demo](https://bolkhata.pages.dev/).
+- **[Dagu](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206)** · <!-- dagu:start -->15<!-- dagu:end --> merged PRs. Fixed [nested browser-step artifact collisions](https://github.com/dagucloud/dagu/pull/5373), [download waiting](https://github.com/dagucloud/dagu/pull/5369), and added an [editable full-screen YAML buffer](https://github.com/dagucloud/dagu/pull/5367).
+- **[Entire Graph](https://github.com/entireio/entire-graph/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206)** · <!-- entire:start -->6<!-- entire:end --> merged PRs. [Corrected usage reporting](https://github.com/entireio/entire-graph/pull/446) so sessions crossing a time boundary count only calls inside the requested range.
+- **[OpenJarvis](https://github.com/open-jarvis/OpenJarvis/pull/1321)** · Fixed a frontend layout collision that hid the approval bell.
 
-### From the bug diary
-
-**Two loops, one overwritten report.** In [Dagu](https://github.com/dagucloud/dagu/pull/5373), every iteration of a browser step wrote to the same `write-gate.json`. Even using the inner loop’s index would leave two different items called `inner[0]`. I used the full path, so `outer[0]/inner[0]` and `outer[1]/inner[0]` keep separate reports.
-
-That was one of <!-- dagu:start -->15<!-- dagu:end --> [merged Dagu PRs](https://github.com/dagucloud/dagu/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206). I also [cut the wait for downloads on idle pages](https://github.com/dagucloud/dagu/pull/5369) and [added a full-screen YAML editor](https://github.com/dagucloud/dagu/pull/5367) that keeps unsaved changes and undo history.
+[**View all merged external PRs →**](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged+-user%3AAfnan-0206&type=pullrequests)
 
 <details>
-<summary>Another Dagu bug I reproduced</summary>
+<summary>From the bug diary: two loops, one overwritten report</summary>
 
-Dagu keeps temporary runs and regular runs in separate directories. Each could check the other directory while both were still empty. I gave two goroutines the same ID and a shared starting signal. Three races, three double bookings. [My test and proposed fix](https://github.com/dagucloud/dagu/pull/5377/files) put the check and creation under one lock.
+In Dagu, every iteration of a browser step wrote to the same `write-gate.json`. Even the inner loop’s index could leave two different items called `inner[0]`. The [merged fix](https://github.com/dagucloud/dagu/pull/5373) uses the full path so `outer[0]/inner[0]` and `outer[1]/inner[0]` keep separate reports.
+
+Another [merged fix](https://github.com/dagucloud/dagu/pull/5377/files) puts the root-run ID check and creation under one lock across the temporary and regular stores.
 
 </details>
 
-### On my workbench
+## More things you can try
 
-**[IsoCheck](https://github.com/Afnan-0206/IsoCheck)** · Give it a log of database reads and writes. It looks for cycles that reveal isolation problems. [Try the playground ↗](https://isocheck.pages.dev/#/playground)
-
-**[InferLoad](https://github.com/Afnan-0206/inferLoad)** · An LLM can feel slow for two very different reasons. You wait ages for the first word, or the answer keeps stalling halfway through. InferLoad measures both as more people hit the server.
-
-**[FieldNote](https://github.com/Afnan-0206/FieldNote)** · A small detour outdoors. A nature journal that keeps entries in browser storage and turns rough notes into field entries. Local and hosted AI inference are separate options. [Take a look ↗](https://fieldnote-byg.pages.dev/)
+- **[Clarify by Example](https://github.com/Afnan-0206/clarify-by-examples)** · Turn ambiguous requirements into concrete examples and acceptance tests. [Try both CSV export rules](https://afnan-0206.github.io/clarify-by-examples/).
+- **[BolKhata](https://github.com/Afnan-0206/BolKhata)** · A multilingual voice ledger for kirana shops. [Demo](https://bolkhata.pages.dev/).
+- **[NammaFix](https://github.com/Afnan-0206/nammafix-ai)** · An interactive, browser-only civic reporting prototype; create demo reports and follow their resolution workflow. [Try it](https://nammafix-ai.vercel.app/).
 
 <details>
-<summary>Also in the drawer</summary>
+<summary>Other projects</summary>
 
-- [BizPilot](https://github.com/Afnan-0206/BizPilot) turns a customer message into an itemised invoice. [Demo](https://biz-pilot.vercel.app/)
-- [Setu](https://github.com/Afnan-0206/setu-reconcile) matches payment records to invoices and explains ambiguous matches.
-- [Cortex](https://github.com/Afnan-0206/Cortex) pairs players for live memory and logic challenges.
-- [NammaFix AI](https://github.com/Afnan-0206/nammafix-ai) maps civic reports onto a 3D view of city wards.
+- [FieldNote](https://github.com/Afnan-0206/FieldNote) · Browser-local nature journal with optional AI inference. [Demo](https://fieldnote-byg.pages.dev/).
+- [BizPilot](https://github.com/Afnan-0206/BizPilot) · Turns a customer message into an itemised invoice. [Demo](https://biz-pilot.vercel.app/).
+- [Setu](https://github.com/Afnan-0206/setu-reconcile) · Matches payment records to invoices and explains ambiguous matches.
+- [Cortex](https://github.com/Afnan-0206/Cortex) · Memory and logic challenges.
 
 </details>
 
-### Open source
+## Engineering activity
 
-- [Entire Graph](https://github.com/entireio/entire-graph/pulls?q=is%3Apr+is%3Amerged+author%3AAfnan-0206) / <!-- entire:start -->6<!-- entire:end --> merged PRs across Go and Python. [Fixed usage reports](https://github.com/entireio/entire-graph/pull/446) so a session crossing midnight only contributes calls inside the requested time range.
-- [OpenJarvis](https://github.com/open-jarvis/OpenJarvis/pull/1321) / Fixed a layout collision that hid the approval bell.
-- In my own project, Clarify by Example, I added [accessible JSON errors](https://github.com/Afnan-0206/clarify-by-examples/pull/14) and a [command to validate an entire folder](https://github.com/Afnan-0206/clarify-by-examples/pull/16).
+Generated activity snapshots can lag behind the live GitHub search links.
 
 <!-- activity:start -->
 #### Contributions to other repositories
@@ -88,4 +92,13 @@ The issue count includes distinct public issues that are currently closed and li
 - [dagucloud/dagu #5375](https://github.com/dagucloud/dagu/pull/5375) · 2026-12-22
 <!-- activity:end -->
 
-[External merges](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged+-user%3AAfnan-0206&type=pullrequests) · [Open external PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Aopen+-user%3AAfnan-0206&type=pullrequests) · [Hourly refresh](scripts/refresh.py)
+<details>
+<summary>Combined public GitHub activity (including my own repositories)</summary>
+
+<!-- merge-summary:start -->
+[**95 merged PRs**](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests) across **12 public repositories** · **26 linked issues closed**
+<!-- merge-summary:end -->
+
+</details>
+
+[Open external PRs](https://github.com/search?q=author%3AAfnan-0206+is%3Apr+is%3Apublic+is%3Aopen+-user%3AAfnan-0206&type=pullrequests) · [How the activity refresh works](scripts/refresh.py)
