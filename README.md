@@ -53,6 +53,8 @@ Another [merged fix](https://github.com/dagucloud/dagu/pull/5377/files) puts the
 
 ## Engineering activity
 
+Generated activity snapshots can lag behind the live GitHub search links.
+
 <!-- activity:start -->
 #### Contributions to other repositories
 
