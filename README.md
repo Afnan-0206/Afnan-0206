@@ -14,7 +14,7 @@ I write Go, C++ and Python, with TypeScript and React for the interfaces that ma
 | --- | --- | --- |
 | **[InferLoad](https://github.com/Afnan-0206/inferLoad)** | Measure first-token latency, throughput and failures as concurrent inference requests increase. | [Mock benchmark demo](https://inferload.onrender.com/) |
 | **[IsoCheck](https://github.com/Afnan-0206/IsoCheck)** | Find SQL transaction isolation anomalies by analysing concurrent read/write histories. | [Interactive playground](https://isocheck.pages.dev/#/playground) |
-| **[FairLane](https://github.com/Afnan-0206/FairLane)** | Compare FIFO, round-robin and token-aware scheduling in a reproducible Go-based LLM-serving simulator. | [Run locally](https://github.com/Afnan-0206/FairLane#start-here--interactive-workbench) |
+| **[FairLane](https://github.com/Afnan-0206/FairLane)** | Compare FIFO, round-robin and token-aware scheduling in a reproducible Go-based LLM-serving simulator. | [Live simulator](https://afnan-0206.github.io/FairLane/) |
 
 ## Open-source contributions
 
